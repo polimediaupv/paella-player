@@ -62,7 +62,6 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
-test/
 
 .php-tmp
 *storybook.log
