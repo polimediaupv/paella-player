@@ -30,7 +30,7 @@
   "workspaces": [
     "repos/*",
     "samples/*",
-    "test/*"
+    "tests/*"
   ],
   "dependencies": {
     "turbo": "^2.9.6"
