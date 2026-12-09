@@ -62,7 +62,9 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
-test/
+
+# Local generated assets left over from the former test workspace location.
+/test/player/public/
 
 .php-tmp
 *storybook.log

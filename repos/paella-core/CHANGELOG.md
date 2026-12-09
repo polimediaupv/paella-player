@@ -35,6 +35,11 @@
 ### Major Changes
 
 - paella-core 3 pre release
+## 2.12.16
+
+### Patch Changes
+
+- Fix issues in main error message
 
 ## 2.12.15
 

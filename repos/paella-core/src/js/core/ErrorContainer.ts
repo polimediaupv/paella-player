@@ -3,6 +3,7 @@
 import { createElementWithHtmlText, DomClass } from './dom';
 import Paella from '../Paella';
 import ErrorIcon from '../../icons/error.js';
+import { getLanguage } from './Localization';
 
 
 export default class ErrorContainer extends DomClass {
@@ -13,8 +14,9 @@ export default class ErrorContainer extends DomClass {
         
         createElementWithHtmlText(`
             <div>
-                <i>${ErrorIcon}</i>
-                <p>${message}</p>
+                <i aria-hidden="true">${ErrorIcon}</i>
+                <p role="alert">${message}</p>
             </div>`, this.element);
+        this.element.querySelector('p')!.setAttribute('lang', getLanguage());
     }
 }

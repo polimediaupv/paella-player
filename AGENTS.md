@@ -1,5 +1,9 @@
 # AGENTS
 
+## Refactoring approval
+- Structural refactorings require explicit prior approval from the developer. This includes moving methods out of classes, changing responsibilities between modules, or broadly reorganizing files.
+- Keep fixes limited to the minimum functional change and preserve the architecture and behavior of the target branch. Do not introduce structural refactorings as part of a bug fix or merge conflict resolution without explicit approval.
+
 ## Repo shape (npm workspaces + Turbo)
 - This is a monorepo with npm workspaces at `repos/*` (publishable libraries) and `samples/*` (example apps).
 - Root orchestration is Turbo (`turbo.json`); root scripts are the authoritative entrypoint for cross-package work.
@@ -46,4 +50,3 @@
 - `changeset:publish` runs `build:libs` first; if library changes fail to build, publish will fail.
 - DO NOT modify or add any file in .changeset folder. This folder is managed by changeset.
 - DO NOT execute changeset unless the user explicitly asks you to do so.
-

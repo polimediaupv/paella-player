@@ -22,7 +22,8 @@
 
     "i18n:check": "turbo run i18n:check",
     "clean:build": "turbo clean:build && rimraf .turbo coverage",
-    "clean:deps": "rimraf node_modules"
+    "clean:deps": "rimraf node_modules",
+    "test:e2e": "npm run test --workspace=paella-test-e2e --"
   },
   "keywords": [],
   "author": "",
