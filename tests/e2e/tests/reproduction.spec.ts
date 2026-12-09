@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import { openPlayer, pressPreviewPlay } from './helpers';
 
 /**
- * Reproduction tests: one test per video id in test/player/public/repository.
+ * Reproduction tests: one test per video id in tests/player/public/repository.
  *
  * Each test opens the player for the given id (waiting for the MANIFEST
  * state), presses the preview play button (which starts playback), and waits
@@ -17,7 +17,7 @@ import { openPlayer, pressPreviewPlay } from './helpers';
 
 /**
  * Every video id available in the test repository (one per directory under
- * test/player/public/repository containing a data.json manifest).
+ * tests/player/public/repository containing a data.json manifest).
  */
 const VIDEO_IDS = [
     'audio-and-images',

@@ -1,0 +1,6 @@
+# Additional assets copied by `npm run sync:public` from the development sample.
+# Existing versioned fixtures remain tracked and are not overwritten by sync.
+public/repository/
+public/skin/
+public/config/default_preview_landscape.jpg
+public/config/default_preview_portrait.jpg

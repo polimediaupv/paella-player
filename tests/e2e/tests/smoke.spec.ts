@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { openPlayer, pressPreviewPlay, waitForPlayerState } from './helpers';
 
 /**
- * Smoke tests for the Paella test player (test/player).
+ * Smoke tests for the Paella test player (tests/player).
  */
 
 test.describe('Paella smoke', () => {

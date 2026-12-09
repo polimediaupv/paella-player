@@ -1,0 +1,24 @@
+{
+  "name": "paella-test-player",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "sync:public": "node scripts/sync-public.mjs",
+    "dev": "npm run sync:public && vite --port 8123 --strictPort",
+    "build": "tsc && vite build"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10"
+  },
+    "dependencies": {
+        "@asicupv/paella-basic-plugins": "^2.6.2",
+        "@asicupv/paella-core": "^2.12.15",
+        "@asicupv/paella-extra-plugins": "^2.9.4",
+        "@asicupv/paella-slide-plugins": "^2.6.2",
+        "@asicupv/paella-video-plugins": "^2.5.3",
+        "@asicupv/paella-webgl-plugins": "^2.4.2",
+        "hls.js": "^1.5.20"
+    }
+}

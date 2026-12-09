@@ -34,25 +34,51 @@ div.error-container div {
     text-align: center;
 }
 
+div.error-container p {
+    pointer-events: auto;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 div.error-container i {
-    width: 350px;
-    height: 350px;
+    width: var(--error-icon-size, 96px);
+    height: var(--error-icon-size, 96px);
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
 
-@media (max-width: 500px) {
+div.error-container svg {
+    color: var(--error-icon-color, rgb(210, 0, 0));
+}
+
+@container player-container (max-width: 800px) {
     div.error-container i {
-        width: 100px;
-        height: 100px;
+        width: var(--error-icon-size, 64px);
+        height: var(--error-icon-size, 64px);
     }
 }
 
-@media (max-width: 800px) {
+@container player-container (max-width: 500px) {
     div.error-container i {
-        width: 200px;
-        height: 200px;
+        width: var(--error-icon-size, 48px);
+        height: var(--error-icon-size, 48px);
+    }
+}
+
+@supports not (container-type: inline-size) {
+    @media (max-width: 800px) {
+        div.error-container i {
+            width: var(--error-icon-size, 64px);
+            height: var(--error-icon-size, 64px);
+        }
+    }
+
+    @media (max-width: 500px) {
+        div.error-container i {
+            width: var(--error-icon-size, 48px);
+            height: var(--error-icon-size, 48px);
+        }
     }
 }
 

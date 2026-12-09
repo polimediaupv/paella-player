@@ -188,6 +188,17 @@ async function preLoadPlayer(this: Paella): Promise<void> {
             }
         }
     }
+
+    // Keep dictionary precedence while making manifest errors translatable.
+    for (const lang in defaultDictionaries) {
+        const dict = (defaultDictionaries as any)[lang];
+        addDictionary(lang as any, dict);
+    }
+
+    const configDictionaries = this.config?.dictionaries;
+    for (const lang in configDictionaries) {
+        this.addDictionary(lang, configDictionaries[lang]);
+    }
 }
 
 // Used in the last step of loadManifest and loadUrl
@@ -197,12 +208,6 @@ async function postLoadPlayer(this: Paella): Promise<void> {
 
     // Load data plugins
     this._data = new Data(this as any);
-
-    // Load default dictionaries
-    for (const lang in defaultDictionaries) {
-        const dict = (defaultDictionaries as any)[lang];
-        addDictionary(lang as any, dict);
-    }
 
     this._playerState = PlayerState.MANIFEST;
     triggerEvent(this as any, Events.MANIFEST_LOADED);
@@ -216,11 +221,6 @@ async function postLoadPlayer(this: Paella): Promise<void> {
     }
 
     checkManifestIntegrity(this._videoManifest);
-
-    const configDictionaries = this.config?.dictionaries;
-    for (const lang in configDictionaries) {
-        this.addDictionary(lang, configDictionaries[lang]);
-    }
 }
 
 /**
@@ -973,6 +973,10 @@ export default class Paella {
         try {
             await preLoadPlayer.apply(this);
     
+            // Apply the skin after plugin styles, including on manifest failures.
+            unloadSkinStyleSheets.apply(this.skin);
+            await loadSkinStyleSheets.apply(this.skin);
+
             this._videoId = await this.initParams.getVideoId!(this._config, this);
             if (this.videoId === null) {
                 throw new Error('No video identifier specified');
@@ -995,11 +999,7 @@ export default class Paella {
             this._manifestParser = new ManifestParser(this.videoManifest, this as any);
     
             // Load custom icons from skin
-            unloadSkinStyleSheets.apply(this.skin);
             await loadSkinIcons.apply(this.skin);
-
-            // Load custom style sheets
-            await loadSkinStyleSheets.apply(this.skin);
 
             await postLoadPlayer.apply(this);
         }
@@ -1068,7 +1068,7 @@ export default class Paella {
                 this._loader.removeFromParent();
                 this._loader = undefined;
             }
-            this._errorContainer = new ErrorContainer(this as any, err.message);
+            this._errorContainer = new ErrorContainer(this as any, this.translate(err.message));
             throw err;
         }
     }
