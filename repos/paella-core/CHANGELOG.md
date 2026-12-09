@@ -1,5 +1,11 @@
 # @asicupv/paella-core
 
+## 2.12.16
+
+### Patch Changes
+
+- Fix issues in main error message
+
 ## 2.12.15
 
 ### Patch Changes
